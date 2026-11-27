@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A monthly VWCE investment signal based on Meb Faber’s 10-month moving average.">
+<title>FABER 10 · VWCE monthly signal</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./">FABER <span>10</span></a><span class="header-note">A quieter way to follow the market.</span><span class="pill">VWCE · XETRA · EUR</span></header>
+<main>
+<div class="intro"><div><p class="eyebrow">ONE ETF. ONE RULE. ONCE A MONTH.</p><h1>Stay with the trend.</h1><p class="sub">Your monthly VWCE signal, with the numbers behind it.</p></div><p class="asof" id="asof">Checking monthly data…</p></div>
+<div id="notice" role="status" hidden></div>
+<section class="signal-card" aria-labelledby="signal-title">
+<div class="signal-copy"><p class="eyebrow">MONTHLY STRATEGY SIGNAL</p><h2 id="signal-title">Loading signal…</h2><p id="signal-detail">Reading the latest completed month.</p><div class="signal-foot" id="signal-foot">No daily noise. Only completed months.</div></div>
+<div class="metrics"><div><span>Month-end close</span><strong id="close">—</strong><small id="close-date">Adjusted · EUR</small></div><div><span>10-month average</span><strong id="average">—</strong><small>10 completed monthly closes</small></div><div><span>Distance from average</span><strong id="distance">—</strong><small id="distance-label">Monthly trend threshold</small></div></div>
+</section>
+<section class="chart-card"><div class="section-head"><div><p class="eyebrow">THE BIGGER PICTURE</p><h2>Price meets perspective.</h2></div><div class="ranges" role="group" aria-label="Chart time range"><button data-range="12">1Y</button><button data-range="36" aria-pressed="true" class="active">3Y</button><button data-range="0">All</button></div></div><div class="legend"><span><i class="price-key"></i>VWCE adjusted close</span><span><i class="average-key"></i>10-month average</span><span class="unit">EUR · monthly</span></div><div id="chart" aria-label="Monthly price and moving average chart"></div><p class="chart-note">The signal uses the final trading day of each completed month. In-progress months are excluded.</p></section>
+<div class="bottom-grid"><section class="history-card"><div class="section-head"><h2>Recent signals</h2><a href="data/vwce.json" download>Download data</a></div><div class="table-wrap"><table><thead><tr><th>Month</th><th>Close</th><th>10M average</th><th>Signal</th></tr></thead><tbody id="history"></tbody></table></div></section><section class="rule-card"><p class="eyebrow">THE FABER 10 RULE</p><h2>Simple by design.</h2><p>At month-end, compare VWCE’s adjusted close with its 10-month simple moving average.</p><div class="rule"><b>Above the average</b><span>Hold VWCE. New contributions can be added.</span></div><div class="rule"><b>Below the average</b><span>Sell VWCE, or stay in cash if already out.</span></div><p class="fine">Exactly equal? Keep the previous position. The initial position is cash. This rule determines exposure, not contribution size.</p><a href="https://mebfaber.com/timing-model/" target="_blank" rel="noreferrer">About Meb Faber’s timing model ↗</a></section></div>
+</main><footer><span>FABER 10 <span class="muted">/ Monthly discipline.</span></span><span id="updated">Data: Yahoo Finance via yfinance</span><p>A strategy indicator, not an order execution service. Signals do not guarantee returns.</p></footer>
+</body></html>
