@@ -4,7 +4,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # After month-end; retry for delayed source data. Times are UTC.
+    # 07:17 Berlin winter / 08:17 summer, after the prior month has ended.
+    # Days 2–7 retry delayed Yahoo data. Calendar validation gates publication.
     - cron: '17 6 1-7 * *'
 permissions:
   contents: read
@@ -16,6 +17,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -28,6 +30,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python scripts/update_data.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/frontend.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

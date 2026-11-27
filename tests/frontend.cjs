@@ -16,11 +16,12 @@ async function run(payload,ok=true){
  let ui=await run(data);
  assert.match(ui.node('signal-title').textContent,/Hold|Sell|Awaiting/);
  assert.match(ui.node('chart').innerHTML,/<svg/);
- assert.equal((ui.node('history').innerHTML.match(/<tr>/g)||[]).length,6);
- for(const b of ui.buttons){b.click();assert.ok(!ui.node('chart').innerHTML.includes('NaN'));}
+ assert.equal((ui.node('history').innerHTML.match(/<tr>/g)||[]).length,10);
+ assert.ok(!ui.node('chart').innerHTML.includes('NaN'));
+ assert.equal(ui.node('table-average').textContent,ui.node('average').textContent);
  const stale=structuredClone(data);stale.history=stale.history.slice(0,12);
  ui=await run(stale);assert.equal(ui.node('signal-title').textContent,'Awaiting updated data');assert.equal(ui.node('notice').hidden,false);
  ui=await run(null,false);assert.equal(ui.node('signal-title').textContent,'Signal unavailable');
  ui=await run({history:[]});assert.equal(ui.node('signal-title').textContent,'Signal unavailable');
- console.log('PASS: data rendering, all chart ranges, recent history, stale data, HTTP error, invalid data');
+ console.log('PASS: data rendering, 10-month chart and complete table, stale data, HTTP error, invalid data');
 })().catch(e=>{console.error(e);process.exitCode=1;});

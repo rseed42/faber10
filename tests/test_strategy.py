@@ -33,6 +33,19 @@ class StrategyTests(unittest.TestCase):
         closes, dates = self.fixture([100]*9 + [110]*11)
         self.assertEqual(build_history(closes, dates, '2021-05-01')[-1]['signal'], 'invested')
 
+    def test_real_calendar_weekend_and_holiday_month_ends(self):
+        import exchange_calendars as xcals
+        calendar = xcals.get_calendar('XETR', start='2019-08-01', end='2024-04-02')
+        dates = [d.strftime('%Y-%m-%d') for d in calendar.sessions]
+        closes = dict.fromkeys(dates, 100.0)
+        rows = build_history(closes, dates, '2024-04-01')
+        # March ended on Sunday; Good Friday was also a market holiday.
+        self.assertEqual(rows[-1]['date'], '2024-03-28')
+        self.assertEqual(rows[-1]['month'], '2024-03')
+        closes.pop('2024-03-28')
+        with self.assertRaises(ValueError):
+            build_history(closes, dates, '2024-04-01')
+
     def test_invalid_price_rejected(self):
         for invalid in [float('nan'), float('inf'), 0, -1]:
             closes, dates = self.fixture([100]*9 + [invalid])
