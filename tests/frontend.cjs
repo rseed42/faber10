@@ -19,10 +19,6 @@ async function run(payload,ok=true){
  assert.equal((ui.node('history').innerHTML.match(/<tr>/g)||[]).length,10);
  assert.ok(!ui.node('chart').innerHTML.includes('NaN'));
  assert.equal(ui.node('table-average').textContent,ui.node('average').textContent);
- const est=structuredClone(data);est.history.at(-1).estimated=true;
- ui=await run(est);assert.match(ui.node('close-date').textContent,/estimated from last hourly price/);
- const off=structuredClone(data);delete off.history.at(-1).estimated;
- ui=await run(off);assert.match(ui.node('close-date').textContent,/adjusted close$/);
  const stale=structuredClone(data);stale.history=stale.history.slice(0,12);
  ui=await run(stale);assert.equal(ui.node('signal-title').textContent,'Awaiting updated data');assert.equal(ui.node('notice').hidden,false);
  ui=await run(null,false);assert.equal(ui.node('signal-title').textContent,'Signal unavailable');

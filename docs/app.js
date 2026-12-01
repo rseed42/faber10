@@ -33,7 +33,7 @@ function render(data) {
   el('close').textContent=euro(last.close);el('average').textContent=euro(last.sma);
   const distance=(last.close/last.sma-1)*100;
   el('distance').textContent=`${distance>=0?'+':''}${distance.toFixed(2)}%`;
-  el('close-date').textContent=`${last.date} · ${last.estimated?'estimated from last hourly price':'adjusted close'}`;
+  el('close-date').textContent=`${last.date} · adjusted close`;
   el('asof').textContent=`Signal month: ${monthName(last.month)} · Monthly review`;
   if(stale){el('notice').hidden=false;el('notice').textContent=`Data pending for ${monthName(expected)}. Updates run during the first week of each month; check the update workflow if this persists.`;}
   el('updated').textContent=`Source: Yahoo Finance · Updated ${new Date(data.updatedAt).toLocaleString('en-GB')}`;

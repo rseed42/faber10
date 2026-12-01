@@ -27,18 +27,6 @@ class StrategyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_history(closes, dates, '2020-06-01')
 
-    def test_missing_final_session_uses_estimate(self):
-        closes, dates = self.fixture([100]*9 + [110])
-        closes[dates[-1]] = float('nan')
-        rows = build_history(closes, dates, '2020-06-01', {dates[-1]: 120.0})
-        self.assertEqual(rows[-1]['close'], 120.0)
-        self.assertTrue(rows[-1]['estimated'])
-        self.assertNotIn('estimated', rows[-2])
-        closes[dates[-1]] = 110.0
-        rows = build_history(closes, dates, '2020-06-01', {dates[-1]: 120.0})
-        self.assertEqual(rows[-1]['close'], 110.0)
-        self.assertNotIn('estimated', rows[-1])
-
     def test_equality_retains_position(self):
         closes, dates = self.fixture([100]*10)
         self.assertEqual(build_history(closes, dates, '2020-06-01')[-1]['signal'], 'cash')

@@ -4,9 +4,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # 07:17 Berlin winter / 08:17 summer, after the prior month has ended.
-    # Days 2–7 retry delayed Yahoo data. Calendar validation gates publication.
-    - cron: '17 6 1-7 * *'
+    # 12:17 Sofia on the 1st, after Yahoo fills the prior session's close
+    # (missing before Xetra opens). Calendar validation gates publication.
+    - cron: '17 12 1 * *'
+      timezone: Europe/Sofia
 permissions:
   contents: read
   pages: write
