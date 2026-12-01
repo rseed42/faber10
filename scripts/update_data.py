@@ -6,7 +6,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 
-def build_history(closes, session_dates, today):
+def valid(value):
+    return value is not None and math.isfinite(value) and value > 0
+
+
+def build_history(closes, session_dates, today, estimates={}):
     months = {}
     for day in session_dates:
         if day[:7] < today[:7]:
@@ -17,9 +21,14 @@ def build_history(closes, session_dates, today):
         if day < '2019-08-01':  # First full month after VWCE's launch.
             continue
         value = closes.get(day)
-        if value is None or not math.isfinite(value) or value <= 0:
+        estimated = not valid(value)
+        if estimated:
+            value = estimates.get(day)
+        if not valid(value):
             raise ValueError(f'Missing or invalid final Xetra session: {day}')
         points.append({'month': month, 'date': day, 'close': float(value), 'sma': None, 'signal': None})
+        if estimated:
+            points[-1]['estimated'] = True
         if len(points) >= 10:
             sma = math.fsum(p['close'] for p in points[-10:]) / 10
             signal = 'invested' if value > sma else 'cash' if value < sma else previous
@@ -43,7 +52,9 @@ def main():
     closes = {d.strftime('%Y-%m-%d'): float(v) for d, v in frame['Close'].items()}
     calendar = xcals.get_calendar('XETR', start='2019-07-01', end=today)
     sessions = [d.strftime('%Y-%m-%d') for d in calendar.sessions]
-    history = build_history(closes, sessions, today)
+    hourly = yf.Ticker('VWCE.DE').history(period='1mo', interval='60m')['Close'].dropna()
+    estimates = {d.strftime('%Y-%m-%d'): float(v) for d, v in hourly.groupby(hourly.index.date).last().items()}
+    history = build_history(closes, sessions, today, estimates)
     result = {'schemaVersion': 1, 'ticker': 'VWCE.DE', 'currency': 'EUR',
               'exchange': 'Xetra', 'priceBasis': 'Adjusted close',
               'updatedAt': now.isoformat(), 'source': 'Yahoo Finance via yfinance',
